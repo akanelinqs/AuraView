@@ -1,0 +1,38 @@
+[package]
+name = "auraview"
+version = "1.0.0"
+description = "AuraView 轻量级本地图片查看与 AI 编辑器"
+authors = ["AuraView"]
+edition = "2021"
+rust-version = "1.77.2"
+
+[[bin]]
+name = "AuraView"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif", "bmp"] }
+# 本地 AI（阶段 2）：ONNX Runtime + DirectML；half 用于 fp16 模型输入输出
+ort = { version = "=2.0.0-rc.13", features = ["directml", "half"] }
+half = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "multipart"] }
+# API Key 存入 Windows 凭据管理器（阶段 5）
+keyring = { version = "3", features = ["windows-native"] }
+sha2 = "0.10"
+
+# 体积与稳定性优化（CLAUDE.md 铁律 2）
+[profile.release]
+panic = "abort"        # 移除 unwind 展开表，减小体积
+codegen-units = 1      # 最大化跨模块优化
+lto = true             # 链接时优化
+opt-level = "z"        # 体积优先
+strip = true           # 剥离调试符号

@@ -1,0 +1,20 @@
+[profile.release]
+panic = "abort"        # 移除 unwind 展开表，显著减小体积
+codegen-units = 1      # 最大化跨模块编译优化
+lto = true             # 开启链接时优化 (Link-Time Optimization)
+opt-level = "z"        # 针对最小二进制体积优化
+strip = true           # 自动剥离调试符号
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+keyring = "3"          # 调用 Windows 系统凭据管理器安全加密保存用户模型凭证
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "ico", "gif", "tiff", "avif"] }
+fast_image_resize = { version = "5", features = ["image"] }
+rayon = "1.10"
+# 可选本地离线 AI 推理（DirectML 调用 Windows 集显/独显，模型文件按需下载不打进 .exe）：
+# ort = { version = "2.0.0-rc", features = ["directml", "download-binaries"] }

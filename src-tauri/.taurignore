@@ -1,0 +1,3 @@
+# Tauri 开发模式文件监视忽略规则（语法同 .gitignore）
+target/
+gen/

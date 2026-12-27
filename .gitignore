@@ -1,0 +1,19 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/
+
+# 二进制与运行时产物（不进入仓库）
+src-tauri/resources/DirectML.dll
+src-tauri/resources/*.dll
+*.unverified
+*.part
+src-tauri/gen/

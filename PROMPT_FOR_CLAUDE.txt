@@ -1,0 +1,11 @@
+请先完整阅读项目根目录的 CLAUDE.md 和 CLAUDE_HANDOFF_AURAVIEW.md，再检查当前目录中已有的 src/ 前端代码与内置 AuraView 图标资产。
+
+你的任务是基于当前代码将其开发并打包为 Windows 本地轻量级 .exe 安装包（Tauri v2 + Rust），核心要求如下：
+1. 【100% 还原界面与体验】直接复用现有 src/ 全部界面、深浅双主题、AuraView 名称与内置图标、画布交互（缩放/拖拽/裁剪/涂抹/前后对比/直方图/批量转换）及所有已实现功能，绝对不要重画或简化界面。
+2. 【开发期保持简便测试】先抽象 src/bridge/nativeBridge.ts，保证浏览器 npm run dev 仍可正常快速测试，同时在 Tauri 模式下自动切换至 Rust 原生能力。
+3. 【系统默认看图 + 秒开不卡顿】接入 Tauri v2、单实例接管、命令行双击秒开与同目录左右键无缝翻页、文件格式关联、应用内一键跳转 Windows 默认应用设置（ms-settings:defaultapps），并用内置 AuraView 图标生成 .exe / 任务栏 / 文件关联所需的 icon.ico 与 PNG。
+4. 【本地离线 ONNX 小模型】使用 Rust ort (DirectML) 实现按需下载至 %APPDATA%\AuraView\models\（支持国内镜像与 SHA-256 校验）：抠图用 RMBG-1.4 / BiRefNet-lite，去水印用 LaMa-FP16（不要打包 Python rembg，也不要用模糊的 OpenCV inpainting），并在推理空闲 60 秒后自动卸载释放内存。
+5. 【桌面版自定义 AI 模型与 Key】在桌面设置面板中支持用户自由选择服务商（Gemini / OpenAI 兼容自定义 Base URL / 本地服务）、自定义模型名、测试连通性，并使用 Rust keyring 加密保存 Key 到 Windows 凭据管理器。
+6. 【极小体积稳定打包】Rust 严禁 unwrap() 防止闪退，开启 lto / opt-level="z" / strip / NSIS LZMA 压缩，最终输出 5–11 MB 轻量级 .exe 安装包。
+
+请先向我汇报你的分步实施计划并确认环境依赖，然后再开始按阶段编码与验证。
